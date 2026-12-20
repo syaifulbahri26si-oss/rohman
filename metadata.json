@@ -1,0 +1,6 @@
+{
+  "name": "CampusTask",
+  "description": "Aplikasi pengingat tugas kuliah modern untuk membantu mahasiswa mengelola tugas, deadline, jadwal mata kuliah, kalender akademik, dan statistik produktivitas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

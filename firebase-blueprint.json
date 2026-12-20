@@ -1,0 +1,373 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil dan preferensi pengguna mahasiswa CampusTask (PII terisolasi hanya untuk pemilik).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "programStudi": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "semester": {
+          "type": "integer"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "notificationsEnabled": {
+          "type": "boolean"
+        },
+        "reminderDays": {
+          "type": "array"
+        },
+        "reminderTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "email",
+        "photoURL",
+        "programStudi",
+        "semester",
+        "theme",
+        "notificationsEnabled",
+        "reminderDays",
+        "reminderTime",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Data mata kuliah milik pengguna beserta jadwal dan dosen pengampu.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "lecturer": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "schedule": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "color": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "credits": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "code",
+        "lecturer",
+        "schedule",
+        "color",
+        "credits",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Tugas kuliah yang terhubung dengan mata kuliah pemilik.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "lecturer": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "assignedDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "dueDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "dueTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["Rendah", "Sedang", "Tinggi"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Belum Dikerjakan", "Sedang Dikerjakan", "Selesai"]
+        },
+        "attachmentUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "attachmentLabel": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "completedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "courseId",
+        "courseName",
+        "lecturer",
+        "description",
+        "assignedDate",
+        "dueDate",
+        "dueTime",
+        "priority",
+        "status",
+        "attachmentUrl",
+        "attachmentLabel",
+        "completedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DismissedNotification": {
+      "title": "DismissedNotification",
+      "description": "Catatan notifikasi pengingat deadline yang telah dibaca/dihapus oleh pengguna.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dismissedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "dismissedAt"]
+    },
+    "ButtonConfig": {
+      "title": "ButtonConfig",
+      "description": "Konfigurasi kustomisasi tombol aksi milik mahasiswa.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "enum": [
+            "addTask",
+            "editTask",
+            "deleteTask",
+            "markDone",
+            "viewDetail",
+            "addCourse",
+            "save",
+            "cancel",
+            "filter",
+            "search",
+            "notification"
+          ]
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "icon": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "color": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "size": {
+          "type": "string",
+          "enum": ["sm", "md", "lg"]
+        },
+        "shape": {
+          "type": "string",
+          "enum": ["rounded", "pill", "square"]
+        },
+        "position": {
+          "type": "string",
+          "enum": ["left", "center", "right"]
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "label",
+        "icon",
+        "color",
+        "size",
+        "shape",
+        "position",
+        "enabled",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil pengguna dan pengaturan aplikasi CampusTask (khusus pemilik)."
+    },
+    "/users/{userId}/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Daftar mata kuliah milik mahasiswa."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Daftar tugas kuliah milik mahasiswa."
+    },
+    "/users/{userId}/dismissedNotifications/{notifId}": {
+      "schema": { "$ref": "#/entities/DismissedNotification" },
+      "description": "Penanda notifikasi deadline yang sudah ditandai dibaca oleh mahasiswa."
+    },
+    "/users/{userId}/buttonConfigs/{buttonId}": {
+      "schema": { "$ref": "#/entities/ButtonConfig" },
+      "description": "Pengaturan kustomisasi tampilan dan label tombol aksi milik mahasiswa."
+    }
+  }
+}
